@@ -1,0 +1,184 @@
+/* Переходы между страницами */
+:root{--yellow:#ffda38;--ease:cubic-bezier(.16,.85,.25,1)}
+main:focus{outline:none}
+.flyingDish{position:fixed;z-index:15;pointer-events:none;width:58px;height:58px;object-fit:cover;border-radius:50%;border:3px solid var(--paper);box-shadow:0 6px 12px #17161233;margin:-29px}
+#links a[aria-current]{color:var(--red)}
+#links a[aria-current]::before{content:"";display:inline-block;width:.5em;height:.5em;background:currentColor;border-radius:50%;margin-right:.35em;vertical-align:.08em}
+#wipe{position:fixed;inset:-14% -6%;z-index:40;pointer-events:none;background:var(--yellow);transform:translateY(112%) skewY(-4deg);display:grid;padding-block:4vh}
+#wipe div{display:grid;place-items:center;background:var(--red);color:var(--paper)}
+#wipe i{font-size:clamp(92px,17vw,310px)}
+::view-transition-group(dish-photo){animation-duration:.56s;animation-timing-function:var(--ease);overflow:clip;border-radius:18px}
+::view-transition-old(dish-photo),::view-transition-new(dish-photo){height:100%;object-fit:cover}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.26s}
+@keyframes rise{from{transform:translateY(38px) rotate(2deg);opacity:0}}
+@keyframes unmask{from{clip-path:inset(100% -20% -15% -20%);translate:0 40%;rotate:4deg}to{clip-path:inset(-20%);translate:0 0}}
+@keyframes develop{from{clip-path:inset(0 0 100%);rotate:-9deg;scale:.85}to{clip-path:inset(-20%)}}
+@keyframes spin{to{rotate:1turn}}
+@keyframes bob{50%{translate:0 -10%;rotate:6deg}}
+.pageTitle,.nextPage{font:700 clamp(74px,10.5vw,220px)/1 Head;letter-spacing:-.05em;text-transform:uppercase}
+.pageTitle{animation:unmask .76s var(--ease) backwards;color:var(--red)}
+.titleRow,.nextPage,.storyLink,.purchase,.place{display:flex;align-items:center}
+.titleRow{gap:2.4vw}
+.stamp{display:block;width:clamp(72px,8vw,180px);transform:rotate(12deg);animation:pop .65s .22s var(--ease) backwards}
+.stamp svg{width:100%;height:auto;overflow:visible}
+.stamp text{transform-origin:center;animation:spin 22s linear infinite}
+.nextPage{justify-content:space-between;font-size:clamp(38px,9vw,196px);padding:4vw var(--pad) 5vw;background:var(--yellow);overflow:hidden}
+.nextPage svg{width:1em;height:1em;rotate:-35deg;transition:rotate .45s var(--ease)}
+.nextPage span{transition:translate .5s var(--ease)}
+/* Меню и витрина */
+#menu{padding-block:2.5vw 6vw}
+#menu .heading{align-items:center;margin-bottom:2.3vw}
+.picks{padding-block:7vw}
+.picks .heading{align-items:center;flex-direction:row}
+.picksGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.8vw}
+.card,.place{animation:rise .65s var(--ease) var(--delay) backwards}
+.pic{position:relative;display:block}
+.pic span{position:absolute;bottom:14px;right:14px;background:var(--paper);width:40px;height:40px;display:grid;place-items:center;border-radius:50%;transition:scale .35s var(--ease),rotate .35s var(--ease);rotate:-36deg}
+.card a{display:block}
+.card a:focus-visible .pic span{scale:1}
+.picksGrid .card p{display:none}
+.picksGrid .card a{flex:1}
+.storyLink{padding:7vw var(--pad);justify-content:space-between;overflow:hidden}
+.storyLink h2{margin:.16em 0 .4em;font-size:6.4vw}
+.storyLink>div>span:first-child{font-weight:700}
+.snapshots{width:56%}
+.snapshots figure{width:34%;padding:.7vw}
+.snapshots figcaption{font-size:1.45vw}
+/* Блюдо */
+#dish{padding-block:2vw 5vw}
+.backLink{min-height:44px;display:inline-flex;gap:12px;align-items:center;font-weight:700;margin-bottom:2vw}
+.backLink svg{rotate:180deg}
+.dishLayout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:5vw}
+.dishPic{aspect-ratio:1.15}
+.details{animation:rise .65s var(--ease) backwards}
+.details .pageTitle{font-size:clamp(52px,7vw,154px);color:var(--ink);overflow-wrap:anywhere}
+.details p:not(.fine),.storyText p,.soundtrack p{font-size:clamp(17px,1.52vw,31px);letter-spacing:-.024em;line-height:1.42;max-width:34em;margin-top:1.1em}
+.purchase{margin-top:2.6vw;gap:1.6vw;flex-wrap:wrap}
+.purchase .qty{margin:0;gap:6px}
+.purchase .qty button{height:48px;width:48px;font-size:22px}
+.purchase output{font-weight:700;min-width:2ch;text-align:center}
+.buy{min-height:54px;font-size:clamp(16px,1.5vw,32px)}
+.details .fine{margin-top:20px}
+.more{border-top:1px solid #17161255;padding-top:4vw}
+.more h2{font-size:5.5vw}
+/* История и проигрыватель */
+.origin,.soundtrack{display:grid;grid-template-columns:1.06fr 1fr;gap:6vw;align-items:center}
+.origin{padding-block:4vw 7vw}
+.origin .pageTitle,.soundtrack h2{font-size:7.7vw;color:var(--ink)}
+.origin em{color:var(--red);font-style:normal}
+.portrait{position:relative;transform:rotate(4deg);margin-right:3vw;background:white;box-shadow:0 10px 24px #25171226;padding:1.2vw;font:2vw Head;text-transform:uppercase;animation:develop 1s var(--ease) backwards}
+.portrait img{display:block;object-fit:cover;aspect-ratio:1.1;width:100%;margin-bottom:.55em}
+.portrait .stamp{position:absolute;bottom:0;right:-6%;width:30%;transform:rotate(-17deg)}
+.storyText .pill,.soundtrack .pill{margin-top:1.8em}
+.soundtrack{background:var(--yellow);padding-block:6vw}
+.record{display:grid;place-items:center;width:92%;aspect-ratio:1;border-radius:50%;background:conic-gradient(#10101011,#fefefe44 12%,#1110 23% 45%,#fff4 62%,#1110 74%),repeating-radial-gradient(#131313 0 3px,#292929 4px 5px);box-shadow:0 10px 12px #160c0944,inset 0 0 0 6px var(--ink);animation:spin 6s linear infinite paused}
+.record div{display:grid;place-items:center;width:38%;aspect-ratio:1;background:var(--red);color:var(--paper);font:5vw Poster;border-radius:50%;transform:rotate(-15deg);border:4px solid var(--ink)}
+.playing .record{animation-play-state:running}
+.soundtrack h2{font-size:8.5vw}
+/* Адреса */
+#spots{padding-block:4vw 6vw}
+#spots .pageTitle{color:var(--paper)}
+.pin{width:clamp(66px,8vw,150px);height:auto;rotate:13deg;animation:bob 3s ease-in-out infinite}
+.region{margin:1.6em 0 2.4em;font-size:clamp(17px,1.5vw,34px)}
+.place{display:grid;grid-template-columns:1fr 1.3fr 1fr auto;gap:2vw;border-top:1px solid #fff5;padding:1.45vw 0}
+.place:last-child{border-bottom:1px solid #fff5}
+.place h2{font-size:clamp(26px,3vw,72px);display:flex;align-items:center;gap:2vw}
+.place small{font:15px Golos;letter-spacing:0;color:var(--yellow)}
+.place a,.place button{font-size:clamp(15px,1.32vw,30px);letter-spacing:-.02em;min-height:44px;display:flex;align-items:center}
+.place button{justify-content:center;min-width:9.2em;border:1px solid;border-radius:40px;padding:.72em .9em;font-weight:700;transition:background .3s,color .3s}
+.place button[aria-pressed=true]{color:var(--ink);background:var(--yellow);border-color:var(--yellow)}
+@media(hover:hover) and (pointer:fine){
+ .place a:hover,.backLink:hover{color:var(--red)}
+ .place button:hover{background:var(--paper);color:var(--ink)}
+ .nextPage:hover svg{rotate:0deg}
+ .nextPage:hover span{translate:3vw 0}
+ .pic span{scale:0;rotate:25deg}
+ .card a:hover span{scale:1;rotate:-36deg}
+ .storyLink:hover .black{background:var(--red)}
+}
+@media(max-width:1000px){
+ .origin,.soundtrack{gap:4vw}
+ .purchase .qty button{width:44px;height:44px}
+ .buy{padding-inline:16px}
+}
+@media(min-width:1001px) and (max-height:62vw){
+ #menu .pageTitle{font-size:8.5vw}
+ #menu .stamp{width:7vw}
+ #menu .pic{aspect-ratio:1.32}
+}
+@media(max-width:760px){
+ #links a[aria-current]::before{width:10px;height:10px}
+ .picks,#menu,#spots,.origin,.soundtrack,.storyLink{padding-block:40px}
+ #menu{padding-top:22px}
+ .titleRow{gap:24px}
+ .pageTitle{font-size:clamp(78px,20vw,112px)}
+ .stamp{width:clamp(66px,17vw,102px)}
+ .picks h2{font-size:clamp(37px,10vw,62px)}
+ .picks .heading{gap:8px;margin-bottom:22px}
+ .picks .pill{font-size:14px;padding:12px 15px;gap:6px;min-height:44px}
+ .picksGrid{display:flex;overflow:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;gap:14px;margin-inline:calc(-1 * var(--pad));padding-inline:var(--pad);scroll-padding-left:var(--pad);scrollbar-width:none}
+ .picksGrid .card{min-width:min(76vw,310px);scroll-snap-align:start}
+ .picksGrid .card h3{font-size:25px}
+ .picksGrid .cost{margin-top:5px}
+ .pic span{width:34px;height:34px;bottom:10px;right:10px}
+ .storyLink{display:block}
+ .storyLink h2{margin:.2em 0 .4em;font-size:13vw}
+ .snapshots{width:100%;margin-top:16px}
+ .snapshots figure{width:34%;padding:1.2vw}
+ .snapshots figcaption{font-size:3vw}
+ .nextPage{padding-block:32px;font-size:10vw}
+ #dish{padding-block:6px 36px}
+ .dishLayout,.soundtrack,.origin{grid-template-columns:1fr}
+ .dishPic{aspect-ratio:1.38;max-height:42svh}
+ .details .pageTitle{font-size:clamp(45px,11vw,72px)}
+ .details p:not(.fine){margin-top:12px}
+ .purchase{gap:12px;margin-top:24px}
+ .buy{flex:1;white-space:nowrap;min-height:48px;font-size:15px;padding-inline:12px}
+ .details .fine{font-size:13px;margin-top:14px}
+ .origin,.soundtrack{gap:36px}
+ .origin{padding-block:26px 56px}
+ .portrait{margin:0 5vw;padding:2.5vw;font-size:5vw}
+ .portrait img{aspect-ratio:1.22}
+ .origin .pageTitle,.soundtrack h2{font-size:14vw}
+ .storyText p,.soundtrack p{margin-top:14px}
+ .storyText .pill,.soundtrack .pill{margin-top:21px}
+ .record{width:min(74vw,350px);justify-self:center}
+ .record div{font-size:min(10vw,44px)}
+ .soundtrack{padding-block:58px}
+ #spots{padding-top:24px}
+ .region{margin:16px 0 26px}
+ .place{grid-template-columns:1fr auto;gap:0 8px;padding:22px 0 10px}
+ .place h2{font-size:32px;gap:12px}
+ .place button{grid-area:1/2;font-size:14px;padding-inline:10px;min-width:8.5em}
+ .place a{grid-column:1/-1;font-size:17px}
+ .place .map{margin-top:4px}
+ .place a:last-of-type{color:var(--yellow)}
+}
+@media(max-width:370px){
+ #spots .pageTitle{font-size:19vw}
+ #spots .titleRow{gap:16px}
+ .place h2{font-size:26px;gap:7px}
+ .place a{font-size:16px}
+ .buy{font-size:14px;padding-inline:9px}
+ .purchase{gap:8px}
+ .details .pageTitle{font-size:40px}
+}
+@media(max-height:600px) and (orientation:portrait){
+ .dishPic{max-height:34svh}
+ .details .pageTitle{font-size:11.2vw}
+ .purchase{margin-top:14px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .dishLayout{grid-template-columns:.94fr 1fr;gap:3vw}
+ .dishPic{aspect-ratio:1;max-height:76svh}
+ .details .pageTitle{font-size:6vw}
+ .details p:not(.fine){font-size:15px}
+ .purchase{margin-top:14px}
+ .purchase .buy{font-size:14px}
+ .record{width:48vw}
+ .soundtrack{grid-template-columns:1fr 1fr}
+ .soundtrack h2{font-size:8vw}
+}
+@media(prefers-reduced-motion:reduce){
+ .pageTitle,.place,.card,.stamp,.portrait,.details,.pin,.record,.stamp text{animation:none}
+}

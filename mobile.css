@@ -1,0 +1,186 @@
+/* Общие размеры и состояния */
+main{overflow:clip}
+#menu{padding-top:5vw}
+.ticker svg{height:2.35vw}
+#toast:not(.show){transform:translate(-50%,240%);visibility:hidden}
+.float{touch-action:pan-y pinch-zoom}
+#navShade{position:fixed;inset:0;z-index:9;background:#17161275;touch-action:none}
+html:has(nav.open),html:has(dialog[open]){overflow:hidden;overscroll-behavior:none}
+dialog{--inset:28px;padding:0 var(--inset) calc(var(--inset) + env(safe-area-inset-bottom));height:100vh;height:100dvh;scroll-padding-top:90px}
+.cartHead{position:sticky;top:0;z-index:2;background:var(--paper);padding:20px 0 16px;border-bottom:1px solid #17161225}
+#order{margin:8px 0 24px}
+.line{grid-template-columns:72px minmax(0,1fr) auto}
+.line>div{overflow-wrap:anywhere}
+.line>b{white-space:nowrap}
+.qty button:disabled{opacity:.35}
+.pickupField span{display:none}
+@media(min-width:1001px){
+ .hero{height:clamp(44vw,calc(100svh - var(--bar) - 5.7vw),60vw)}
+ .rays{top:26%;left:10%;width:8%}
+}
+@media(max-width:1000px){
+ nav{margin-left:0}.radioText{display:none}.ctrl{gap:10px}
+ .intro p{font-size:19px}.black{font-size:15px;gap:12px}
+ #items{grid-template-columns:repeat(2,1fr);gap:38px 3vw}
+ .hero h1{height:39%}.stage{top:26%}
+}
+@media(pointer:coarse),(max-width:760px){
+ #cart,#sound,nav a,.tabs button,.footNav a{min-height:44px}
+ .footNav a,nav a{display:flex;align-items:center}
+ .qty button{width:44px;height:44px;font-size:22px}
+ .qty{gap:10px;font-variant-numeric:tabular-nums}
+ #toast{bottom:calc(18px + env(safe-area-inset-bottom));max-width:94vw;white-space:normal;text-align:center;width:max-content;padding:14px 20px}
+ .plus:active,.ctrl button:active,.qty button:active{scale:.93}
+ .card,.cartHead,.line{scroll-margin-top:12px}
+}
+@media(max-width:760px){
+ :root{--pad:5vw;--bar:68px}
+ header.off{transform:none}
+ #toggle{display:grid;place-content:center;gap:5px;width:44px;height:44px;margin-right:-8px}
+ #toggle i{display:block;width:26px;height:2px;background:var(--ink);transition:.3s}
+ #toggle[aria-expanded=true] i:first-child{transform:translateY(3.5px) rotate(45deg)}
+ #toggle[aria-expanded=true] i:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+ nav{display:none;position:absolute;top:100%;inset-inline:0;background:var(--paper);padding:12px var(--pad) calc(30px + env(safe-area-inset-bottom));max-height:calc(100dvh - var(--bar));overflow-y:auto;overscroll-behavior:contain}
+ nav.open{display:grid;animation:up .3s}
+ nav a{font:clamp(26px,6svh,42px)/1.16 Head;text-transform:uppercase;border-top:1px solid;padding:9px 0}
+ .tools{gap:15px}
+ #cart{padding:10px 12px;gap:6px}
+ #cart span{display:none}
+ #sound{gap:5px}
+ /* Первый экран. Для кнопок всегда оставлено место под слайдером. */
+ .hero{height:clamp(440px,calc(100svh - var(--bar) - 64px),176vw);min-height:0}
+ .hero h1{top:4%;height:min(25%,39vw);width:95%;left:3%}
+ .stage{width:116%;left:-8%;top:13%;bottom:calc(115px + 6%);height:auto}
+ .shade{bottom:7%}
+ .seal{width:min(21%,15svh);right:11%;top:24%}
+ .rays{top:24%;left:12%}
+ .intro,.slider{bottom:5%}
+ .intro{width:100%;left:0;display:grid;place-items:center;gap:16px}
+ .intro p{max-width:72vw;text-align:center;font-size:clamp(17px,5.2vw,25px);text-wrap:balance;margin:0}
+ .intro .black{gap:18px;font-size:16px;min-height:50px}
+ .slider{right:0;width:100%;pointer-events:none}
+ .ctrl{justify-content:space-between;padding:0 var(--pad);height:55px}
+ .ctrl button{pointer-events:auto;width:46px;height:46px}
+ .ctrl span{display:none}
+ .ticker{padding:12px 0;transform:rotate(-2.5deg)}
+ .ticker span{font-size:23px;gap:24px;padding-right:24px}
+ .ticker svg{width:22px;height:22px}
+ .block{padding:68px var(--pad)}
+ .heading{align-items:flex-start;flex-direction:column;gap:24px;margin-bottom:30px}
+ #menu{padding-top:48px}
+ #menu .heading{display:contents}
+ #menu .titleRow{padding-bottom:10px}
+ .tabs{position:sticky;top:var(--bar);z-index:3;gap:6px;flex-wrap:nowrap;background:var(--paper);padding:10px var(--pad);margin-inline:calc(-1 * var(--pad));margin-bottom:10px}
+ .tabs button{padding:8px clamp(8px,3vw,16px);font-size:14px;white-space:nowrap;flex:1}
+ .card h3{font-size:22px}.card p{font-size:15px}
+ .pic{border-radius:16px}
+ .cost{margin-top:12px}
+ .card .plus{scroll-margin-block:calc(var(--bar) + 70px) 12px}
+ /* Обе части занимают разные строки, даже когда экран ниже текста. */
+ .assembly{height:auto;min-height:145svh}
+ .sticky{display:flex;flex-direction:column-reverse;align-items:center;justify-content:center;gap:18px;top:var(--bar);height:auto;min-height:calc(100svh - var(--bar));padding:24px var(--pad)}
+ .recipe{width:100%;margin:0;z-index:1}
+ .recipe h2{font-size:clamp(40px,11vw,65px)}
+ .recipe h2 br{display:none}.recipe p{font-size:16px}
+ .recipe button{margin-top:16px;min-height:48px}
+ .layers{position:relative;inset:auto;width:94%;height:clamp(180px,calc(100svh - var(--bar) - 340px),48svh);pointer-events:none}
+ .photos{padding:40px 0}
+ figure{width:35%;flex-shrink:0}figcaption{font-size:max(12px,3vw)}
+ footer{padding:40px var(--pad) calc(32px + env(safe-area-inset-bottom))}
+ .footNav{align-items:start;flex-wrap:wrap;gap:6px 16px}
+ .footNav h2{font-size:44px;width:100%}.signature{margin:18px 0}
+ footer small,footer small:last-child{float:none;display:block;font-size:12px}
+}
+@media(max-width:540px){
+ #items{grid-template-columns:1fr;gap:28px}
+ .card h3{font-size:29px;margin-top:16px}.card p{font-size:16px}
+ .pic{aspect-ratio:1.25}
+ dialog{--inset:16px}
+ .cartHead{padding:14px 0 12px}.cartHead h2{font-size:38px}
+ .line{grid-template-columns:clamp(44px,15vw,68px) minmax(0,1fr) auto;gap:10px}
+ .line>div{font-size:15px}
+ .qty{gap:8px}
+ #call{padding-inline:10px}
+}
+@media(min-width:541px) and (max-width:760px){
+ .stage{width:93%;left:3.5%;top:21%;bottom:calc(136px + 6%)}
+}
+@media(max-width:380px){
+ /* На узких экранах переносим адрес, сохраняя системный выбор точки. */
+ .pickupField{position:relative;margin:10px 0}
+ .pickupField span{display:block;border:1px solid #817e78;border-radius:10px;line-height:1.35;padding:10px 34px 10px 12px;white-space:pre-line}
+ .pickupField span::after{content:"";position:absolute;top:42%;right:16px;width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+ .pickupField select{position:absolute;inset:0;height:100%;margin:0;opacity:0;z-index:1}
+ .pickupField:focus-within span{outline:2px solid;outline-offset:2px}
+ .intro .black{padding:15px;gap:9px;font-size:15px}
+ .ctrl{height:50px}
+ .tabs button{padding-inline:6px}
+ .line{grid-template-columns:44px 1fr;column-gap:12px;row-gap:0}
+ .line>div{display:contents}
+ .line img{grid-row:1/3}
+ .line b{grid-column:2;font-size:15px}
+ .line>b{grid-row:2;align-self:center;justify-self:end}
+ .qty{grid-column:2;grid-row:2;justify-self:start;margin:6px 0 0;gap:6px}
+ .recipe h2{font-size:38px}
+}
+@media(max-width:350px){
+ .tabs button{font-size:13px}
+ .intro .black{padding-inline:14px;font-size:14px}
+ .ctrl button{width:44px;height:44px}
+ .tools{gap:10px}
+ dialog{--inset:12px}
+ .line{column-gap:8px}
+ .line>b{font-size:14px}
+}
+@media(max-height:620px) and (orientation:portrait){
+ :root{--bar:58px}
+ .intro{gap:12px}
+ .stage{bottom:calc(105px + 6%)}
+ .sticky{gap:8px;padding-block:12px}
+ .layers{height:clamp(150px,34svh,206px)}
+ .recipe button{margin-top:8px}
+}
+@media(min-width:421px) and (max-width:540px){
+ .stage{bottom:calc(146px + 6%);width:108%;left:-4%}
+}
+@media(max-height:540px) and (orientation:landscape){
+ :root{--bar:56px;--pad:4vw}
+ header.off{transform:none}
+ nav.open{grid-template-columns:1fr 1fr;gap:6px 24px;padding-block:9px}
+ .hero{min-height:0;height:max(250px,calc(100svh - var(--bar) - 34px))}
+ .hero h1{width:94%;height:42%;top:2%;left:3%}
+ .stage{width:49%;left:25.5%;height:75%;top:19%;bottom:auto}
+ .seal{width:19%;top:29%;right:5%}
+ .rays{top:22%;left:10%}
+ .intro,.slider{bottom:9%;width:auto}
+ .intro{display:block;left:var(--pad)}
+ .intro p{font-size:clamp(15px,2.1vw,20px);margin-bottom:12px;text-align:left}
+ .intro .black{font-size:14px;gap:8px;padding:12px 16px;min-height:44px}
+ .slider{right:var(--pad)}
+ .ctrl{height:44px;padding:0;gap:10px}
+ .ctrl span{display:none}
+ .ctrl button{width:44px;height:44px}
+ .ticker{padding:7px 0}
+ .ticker span{font-size:18px}
+ .ticker svg{width:18px;height:18px}
+ .sticky{display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:3%;height:auto;top:var(--bar);min-height:calc(100svh - var(--bar));padding:14px var(--pad)}
+ .layers{position:relative;inset:auto;width:45%;height:66svh;pointer-events:none}
+ .recipe{width:52%;margin:0}
+ .recipe h2{font-size:clamp(32px,5.6vw,52px);margin:7px 0}
+ .recipe h2 br{display:none}
+ .recipe p{font-size:15px;line-height:1.3}
+ .recipe button{margin-top:10px;padding:10px 18px;min-height:44px}
+ .cartHead{padding-block:8px}.cartHead h2{font-size:34px}
+}
+@media(max-height:540px) and (orientation:landscape) and (max-width:620px){
+ .intro .black{font-size:13px;padding:10px;gap:4px}
+ .intro p{font-size:14px}
+ .ctrl{gap:6px}
+ .recipe p{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .reveal.wait{opacity:1;transform:none}
+ .layers img{transform:none!important}
+ .assembly{height:auto;min-height:0}
+}
