@@ -28,6 +28,15 @@ main:focus{outline:none}
 /* Меню и витрина */
 #menu{padding-block:2.5vw 6vw}
 #menu .heading{align-items:center;margin-bottom:2.3vw}
+#menu .titleRow{flex-shrink:0}
+#menu .fine a{text-decoration:underline;text-underline-offset:3px}
+.menuNav{min-width:0}
+.menuNav .tabs{position:relative;justify-content:flex-end}
+.menuNav .tabs button{white-space:nowrap;flex:none;min-height:44px;padding:.65em 1.05em}
+.picker{display:none}
+#menuCount{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cost small{font-size:15px;letter-spacing:0;font-weight:400;color:#655f57;white-space:nowrap;margin-left:.4em}
+.dishMeta{font-weight:700;font-size:clamp(15px,1.3vw,24px);margin-bottom:14px;color:var(--red)}
 .picks{padding-block:7vw}
 .picks .heading{align-items:center;flex-direction:row}
 .picksGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.8vw}
@@ -97,6 +106,8 @@ main:focus{outline:none}
  .storyLink:hover .black{background:var(--red)}
 }
 @media(max-width:1000px){
+ #menu .heading{display:contents}
+ #menu .titleRow{padding-bottom:10px}
  .origin,.soundtrack{gap:4vw}
  .purchase .qty button{width:44px;height:44px}
  .buy{padding-inline:16px}
@@ -106,10 +117,22 @@ main:focus{outline:none}
  #menu .stamp{width:7vw}
  #menu .pic{aspect-ratio:1.32}
 }
+@media(max-width:1000px){
+ .menuNav{display:flex;align-items:center;gap:10px;position:sticky;top:var(--bar);z-index:3;background:var(--paper);margin-inline:calc(-1 * var(--pad));margin-bottom:10px;padding-left:var(--pad)}
+ .menuNav .tabs{justify-content:flex-start;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;flex-wrap:nowrap;padding:10px var(--pad) 10px 0;margin:0;top:auto}
+ .menuNav .tabs::-webkit-scrollbar{display:none}
+ .menuNav .tabs button{padding-inline:15px;font-size:14px}
+ .menuNav .tabs button:focus-visible{outline-offset:-4px}
+ .picker{position:relative;display:grid;place-items:center;flex:0 0 44px;height:44px;border-radius:50%;background:var(--yellow)}
+ .picker svg{width:21px;height:21px}
+ .picker select{position:absolute;inset:0;width:100%;height:100%;padding:0;margin:0;opacity:0;cursor:pointer}
+ .picker:focus-within{outline:2px solid;outline-offset:2px}
+}
 @media(max-width:760px){
  #links a[aria-current]::before{width:10px;height:10px}
  .picks,#menu,#spots,.origin,.soundtrack,.storyLink{padding-block:40px}
  #menu{padding-top:22px}
+ .dishMeta{margin-bottom:8px}
  .titleRow{gap:24px}
  .pageTitle{font-size:clamp(78px,20vw,112px)}
  .stamp{width:clamp(66px,17vw,102px)}
@@ -179,6 +202,7 @@ main:focus{outline:none}
  .soundtrack{grid-template-columns:1fr 1fr}
  .soundtrack h2{font-size:8vw}
 }
+.dishPic.tall{width:100%;aspect-ratio:1.16;max-height:none}
 @media(prefers-reduced-motion:reduce){
  .pageTitle,.place,.card,.stamp,.portrait,.details,.pin,.record,.stamp text{animation:none}
 }

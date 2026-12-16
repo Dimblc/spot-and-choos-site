@@ -56,36 +56,53 @@ hero.onpointermove=e=>{if(e.pointerType==='mouse'){x=e.clientX/innerWidth-.5;y=e
 draw()
 }
 
-const categories=['burgers','snacks','veg']
+const categories=[{key:'all',label:'Всё',items:menu},...sections]
 const params=()=>new URLSearchParams(location.search)
-const filterIndex=()=>Math.max(0,categories.indexOf(params().get('category')))
-function card([id,name,cost,desc],i,tab){
- const category=tab===undefined?(id>10?1:0):tab
- return `<article class="card" style="--delay:${i*55}ms">
- <a href="dish.html?id=${id}&amp;category=${categories[category]}" data-dish="${id}">
- <div class="pic"><img loading="lazy" src="assets/food${id}.jpg" alt=""><span aria-hidden="true"><svg><use href="#arrow"/></svg></span></div>
+const sectionOf=item=>sections.find(section=>section.items.includes(item))
+function card(item,i,category=sectionOf(item)){
+ const [id,name,cost,desc,portion]=item
+ return `<article class="card" style="--delay:${(i%3)*55}ms">
+ <a href="dish.html?id=${id}&amp;category=${category.key}" data-dish="${id}">
+ <div class="pic"><img loading="lazy" src="${imageFor(id)}" alt=""><span aria-hidden="true"><svg><use href="#arrow"/></svg></span></div>
  <h3>${name}</h3></a><p>${desc}</p>
- <div class="cost">${fmt(cost)}<button class="plus" data-add="${id}" aria-label="Добавить в корзину — ${name}">+</button></div></article>`
+ <div class="cost"><span>${fmt(cost)} <small>${portion}</small></span><button class="plus" data-add="${id}" aria-label="Добавить в корзину — ${name}">+</button></div></article>`
 }
 function picks(items){
  $('.picksGrid').innerHTML=items.map((item,i)=>card(item,i)).join('')
 }
-function showMenu(tab){
- $$('.tabs button').forEach((b,i)=>{
-  b.classList.toggle('active',i===tab)
-  b.setAttribute('aria-pressed',i===tab)
-  b.onclick=()=>{
-   const tabs=b.parentElement
-   if($('#items').getBoundingClientRect().top<tabs.getBoundingClientRect().bottom){
-    scrollBy({top:$('#items').getBoundingClientRect().top-tabs.getBoundingClientRect().bottom-10,behavior:'instant'})
-   }
-   if(i===tab)return
-   if(location.protocol!=='file:')history.replaceState(history.state,'','menu.html?category='+categories[i])
-   showMenu(i)
-  }
+function showMenu(){
+ const tabs=$('.tabs'),picker=$('#categoryPicker')
+ const buttons=categories.map(category=>{
+  const button=document.createElement('button')
+  button.textContent=category.key==='all'?'Всё меню':category.label
+  button.onclick=()=>select(category,true)
+  tabs.append(button)
+  picker.add(new Option(button.textContent+' · '+category.items.length,category.key))
+  return button
  })
- const items=menu.filter(([id])=>tab===0?id<10:tab===1?id>10:id===7||id>10)
- $('#items').innerHTML=items.map((item,i)=>card(item,i,tab)).join('')
+ const findCategory=key=>categories.find(c=>c.key===key)||categories[0]
+ picker.onchange=()=>select(findCategory(picker.value),true)
+ function select(category,interactive){
+  const first=$('#items').getBoundingClientRect().top
+  const bottom=$('.menuNav').getBoundingClientRect().bottom
+  if(interactive&&first<bottom){
+   scrollBy({top:first-bottom-10,behavior:'instant'})
+  }
+  if(interactive&&location.protocol!=='file:'){
+   history.replaceState(history.state,'','menu.html?category='+category.key)
+  }
+  picker.value=category.key
+  buttons.forEach((b,i)=>{
+   const active=categories[i]===category
+   b.classList.toggle('active',active)
+   b.setAttribute('aria-pressed',active)
+  })
+  const chosen=buttons[categories.indexOf(category)]
+  tabs.scrollTo({left:chosen.offsetLeft-(tabs.clientWidth-chosen.offsetWidth)/2,behavior:interactive&&motion?'smooth':'instant'})
+  $('#items').innerHTML=category.items.map((item,i)=>card(item,i,category)).join('')
+  $('#menuCount').textContent=category.label+' · '+category.items.length
+ }
+ select(findCategory(params().get('category')),false)
 }
 function showDish(){
  const idParam=params().get('id')
@@ -95,15 +112,16 @@ function showDish(){
   $('.more').hidden=true
   return
  }
- const [id,name,cost,desc]=match
- const tab=params().has('category')?filterIndex():Number(id>10)
+ const [id,name,cost,desc,portion]=match
+ const section=sectionOf(match)
+ const category=categories.find(c=>c.key===params().get('category')&&c.items.includes(match))||section
  document.title=name+' · Spot&Choo’s'
- $('#dish').innerHTML=`<a class="backLink" href="menu.html?category=${categories[tab]}"><svg><use href="#arrow"/></svg> Меню</a>
- <div class="dishLayout"><div class="pic dishPic"><img src="assets/food${id}.jpg" alt="${name}" fetchpriority="high"></div>
- <div class="details"><h1 class="pageTitle">${name}</h1><p>${desc}</p>
+ $('#dish').innerHTML=`<a class="backLink" href="menu.html?category=${category.key}"><svg><use href="#arrow"/></svg> Меню</a>
+ <div class="dishLayout"><div class="pic dishPic${['drinks','spices'].includes(section.key)?' tall':''}"><img src="${imageFor(id)}" alt="${name}" fetchpriority="high"></div>
+ <div class="details"><div class="dishMeta">${section.label} · ${portion}</div><h1 class="pageTitle">${name}</h1><p>${desc}</p>
  <div class="purchase"><div class="qty"><button disabled aria-label="Уменьшить количество">−</button><output>1</output><button aria-label="Увеличить количество">+</button></div>
  <button class="pill buy" data-add="${id}">В корзину · ${fmt(cost)}</button></div>
- <p class="fine">Цена ориентировочная. Уточни её при звонке в бургерную.</p></div></div>`
+ <p class="fine">Цена на 16.01.2026. Уточни стоимость и наличие в своей точке.</p></div></div>`
  let amount=1
  const [less,more]=$$('.purchase .qty button')
  function count(d){
@@ -116,7 +134,9 @@ function showDish(){
  }
  less.onclick=()=>count(-1)
  more.onclick=()=>count(1)
- picks(menu.filter(([other])=>id<10?other>10:other<10).slice(0,3))
+ const sides={snacks:'sauces',combo:'desserts',desserts:'drinks',soups:'snacks',sauces:'snacks',spices:'snacks'}
+ const extra=sections.find(s=>s.key===(sides[section.key]||'snacks'))
+ picks(extra.items.slice(0,3))
 }
 function showPlaces(){
  $('#places').innerHTML=spots.map(([name,street,tel],i)=>{
@@ -151,7 +171,7 @@ function mount(){
   picks(menu.slice(0,3))
   homeAnimations(lifecycle.signal)
  }
- if(page==='menu')showMenu(filterIndex())
+ if(page==='menu')showMenu()
  if(page==='dish')showDish()
  if(page==='spots')showPlaces()
  if(page==='about')$('#listen').onclick=()=>$('#sound').click()
