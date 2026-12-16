@@ -3,7 +3,6 @@ main{overflow:clip}
 #menu{padding-top:5vw}
 .ticker svg{height:2.35vw}
 #toast:not(.show){transform:translate(-50%,240%);visibility:hidden}
-.float{touch-action:pan-y pinch-zoom}
 #navShade{position:fixed;inset:0;z-index:9;background:#17161275;touch-action:none}
 html:has(nav.open),html:has(dialog[open]){overflow:hidden;overscroll-behavior:none}
 dialog{--inset:28px;padding:0 var(--inset) calc(var(--inset) + env(safe-area-inset-bottom));height:100vh;height:100dvh;scroll-padding-top:90px}
@@ -19,7 +18,7 @@ dialog{--inset:28px;padding:0 var(--inset) calc(var(--inset) + env(safe-area-ins
  .rays{top:26%;left:10%;width:8%}
 }
 @media(max-width:1000px){
- nav{margin-left:0}.radioText{display:none}.ctrl{gap:10px}
+ nav{margin-left:0}.radioText{display:none}
  .intro p{font-size:19px}.black{font-size:15px;gap:12px}
  #items{grid-template-columns:repeat(2,1fr);gap:38px 3vw}
  .hero h1{height:39%}.stage{top:26%}
@@ -30,7 +29,7 @@ dialog{--inset:28px;padding:0 var(--inset) calc(var(--inset) + env(safe-area-ins
  .qty button{width:44px;height:44px;font-size:22px}
  .qty{gap:10px;font-variant-numeric:tabular-nums}
  #toast{bottom:calc(18px + env(safe-area-inset-bottom));max-width:94vw;white-space:normal;text-align:center;width:max-content;padding:14px 20px}
- .plus:active,.ctrl button:active,.qty button:active{scale:.93}
+ .plus:active,.qty button:active{scale:.93}
  .card,.cartHead,.line{scroll-margin-top:12px}
 }
 @media(max-width:760px){
@@ -47,21 +46,17 @@ dialog{--inset:28px;padding:0 var(--inset) calc(var(--inset) + env(safe-area-ins
  #cart{padding:10px 12px;gap:6px}
  #cart span{display:none}
  #sound{gap:5px}
- /* Первый экран. Для кнопок всегда оставлено место под слайдером. */
+ /* Первый экран с фирменным бургером. */
  .hero{height:clamp(440px,calc(100svh - var(--bar) - 64px),176vw);min-height:0}
  .hero h1{top:4%;height:min(25%,39vw);width:95%;left:3%}
  .stage{width:116%;left:-8%;top:13%;bottom:calc(115px + 6%);height:auto}
  .shade{bottom:7%}
  .seal{width:min(21%,15svh);right:11%;top:24%}
  .rays{top:24%;left:12%}
- .intro,.slider{bottom:5%}
+ .intro{bottom:5%}
  .intro{width:100%;left:0;display:grid;place-items:center;gap:16px}
  .intro p{max-width:72vw;text-align:center;font-size:clamp(17px,5.2vw,25px);text-wrap:balance;margin:0}
- .intro .black{gap:18px;font-size:16px;min-height:50px}
- .slider{right:0;width:100%;pointer-events:none}
- .ctrl{justify-content:space-between;padding:0 var(--pad);height:55px}
- .ctrl button{pointer-events:auto;width:46px;height:46px}
- .ctrl span{display:none}
+ .intro .black{gap:18px;font-size:16px;min-height:50px;min-width:min(70vw,280px)}
  .ticker{padding:12px 0;transform:rotate(-2.5deg)}
  .ticker span{font-size:23px;gap:24px;padding-right:24px}
  .ticker svg{width:22px;height:22px}
@@ -110,7 +105,6 @@ dialog{--inset:28px;padding:0 var(--inset) calc(var(--inset) + env(safe-area-ins
  .pickupField select{position:absolute;inset:0;height:100%;margin:0;opacity:0;z-index:1}
  .pickupField:focus-within span{outline:2px solid;outline-offset:2px}
  .intro .black{padding:15px;gap:9px;font-size:15px}
- .ctrl{height:50px}
  .line{grid-template-columns:44px 1fr;column-gap:12px;row-gap:0}
  .line>div{display:contents}
  .line img{grid-row:1/3}
@@ -121,7 +115,6 @@ dialog{--inset:28px;padding:0 var(--inset) calc(var(--inset) + env(safe-area-ins
 }
 @media(max-width:350px){
  .intro .black{padding-inline:14px;font-size:14px}
- .ctrl button{width:44px;height:44px}
  .tools{gap:10px}
  dialog{--inset:12px}
  .line{column-gap:8px}
@@ -147,14 +140,10 @@ dialog{--inset:28px;padding:0 var(--inset) calc(var(--inset) + env(safe-area-ins
  .stage{width:49%;left:25.5%;height:75%;top:19%;bottom:auto}
  .seal{width:19%;top:29%;right:5%}
  .rays{top:22%;left:10%}
- .intro,.slider{bottom:9%;width:auto}
+ .intro{bottom:9%;width:auto}
  .intro{display:block;left:var(--pad)}
  .intro p{font-size:clamp(15px,2.1vw,20px);margin-bottom:12px;text-align:left}
  .intro .black{font-size:14px;gap:8px;padding:12px 16px;min-height:44px}
- .slider{right:var(--pad)}
- .ctrl{height:44px;padding:0;gap:10px}
- .ctrl span{display:none}
- .ctrl button{width:44px;height:44px}
  .ticker{padding:7px 0}
  .ticker span{font-size:18px}
  .ticker svg{width:18px;height:18px}
@@ -170,7 +159,6 @@ dialog{--inset:28px;padding:0 var(--inset) calc(var(--inset) + env(safe-area-ins
 @media(max-height:540px) and (orientation:landscape) and (max-width:620px){
  .intro .black{font-size:13px;padding:10px;gap:4px}
  .intro p{font-size:14px}
- .ctrl{gap:6px}
  .recipe p{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){

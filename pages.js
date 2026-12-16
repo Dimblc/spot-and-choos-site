@@ -1,27 +1,5 @@
 'use strict'
 function homeAnimations(signal){
-const slides=['hero.webp','two.webp','three.webp'],banner=$('#mainBurger')
-let frame=0,swipe
-function change(d){
- frame=(frame+d+3)%3
- banner.src='assets/'+slides[frame]
- banner.alt=['Двойной бургер в обёртке Spot & Choo’s','Бургер с чеддером и салатом','Бургер с расплавленным сыром'][frame]
- $('#num').textContent='0'+(frame+1)
- if(motion)banner.animate([{opacity:0,translate:d*110+'px 30px',rotate:d*15+'deg',scale:.78},{opacity:1,translate:'0px 0px',rotate:'0deg',scale:1}],{duration:570,easing:'cubic-bezier(.15,.83,.3,1.15)'})
-}
-$('#prev').onclick=()=>change(-1);$('#next').onclick=()=>change(1)
-banner.ontouchstart=e=>{
- const finger=e.touches[0]
- swipe=e.touches.length===1?{id:finger.identifier,x:finger.clientX,y:finger.clientY}:null
-}
-banner.ontouchcancel=()=>{swipe=null}
-banner.ontouchend=e=>{
- const finger=e.changedTouches[0],start=swipe
- swipe=null
- if(!start||e.touches.length||start.id!==finger.identifier)return
- const dx=finger.clientX-start.x,dy=finger.clientY-start.y
- if(Math.abs(dx)>45&&Math.abs(dx)>1.4*Math.abs(dy))change(dx<0?1:-1)
-}
 const hero=$('.hero'),art=$('.float'),layers=$$('.layers img'),assembly=$('.assembly'),photos=$$('.photos figure')
 let last=0,x=0,y=0,queued=false
 const clamp=v=>Math.min(1,Math.max(0,v))
@@ -59,11 +37,19 @@ draw()
 const categories=[{key:'all',label:'Всё',items:menu},...sections]
 const params=()=>new URLSearchParams(location.search)
 const sectionOf=item=>sections.find(section=>section.items.includes(item))
+const photoPath=(id,width)=>`assets/hd/food${id}-${width}.webp`
+function dishImage(id,alt,detail=false){
+ const sizes=detail?'(max-width:760px) 90vw, 44vw':'(max-width:540px) 90vw, (max-width:1000px) 45vw, 30vw'
+ const widths=detail?[800,1600,3840]:[800,1600]
+ const srcset=widths.map(w=>photoPath(id,w)+' '+w+'w').join(', ')
+ const priority=detail?'fetchpriority="high"':'loading="lazy" decoding="async"'
+ return `<img ${priority} src="${photoPath(id,800)}" srcset="${srcset}" sizes="${sizes}" alt="${alt}">`
+}
 function card(item,i,category=sectionOf(item)){
  const [id,name,cost,desc,portion]=item
  return `<article class="card" style="--delay:${(i%3)*55}ms">
  <a href="dish.html?id=${id}&amp;category=${category.key}" data-dish="${id}">
- <div class="pic"><img loading="lazy" src="${imageFor(id)}" alt=""><span aria-hidden="true"><svg><use href="#arrow"/></svg></span></div>
+ <div class="pic">${dishImage(id,'')}<span aria-hidden="true"><svg><use href="#arrow"/></svg></span></div>
  <h3>${name}</h3></a><p>${desc}</p>
  <div class="cost"><span>${fmt(cost)} <small>${portion}</small></span><button class="plus" data-add="${id}" aria-label="Добавить в корзину — ${name}">+</button></div></article>`
 }
@@ -104,6 +90,30 @@ function showMenu(){
  }
  select(findCategory(params().get('category')),false)
 }
+function setupPhoto(id,name){
+ const viewer=$('#photoViewer'),viewport=$('.photoViewport'),zoom=$('.photoZoom')
+ const full=zoom.querySelector('img')
+ $('.dishPic').onclick=()=>{
+  full.alt=name
+  full.src=photoPath(id,3840)
+  full.onerror=()=>{full.onerror=null;full.src=$('.dishPic img').currentSrc}
+  zoom.setAttribute('aria-pressed','false')
+  viewer.showModal()
+ }
+ $('.photoClose').onclick=()=>viewer.close()
+ viewport.onclick=e=>{if(e.target===viewport)viewer.close()}
+ zoom.onclick=e=>{
+  const bounds=zoom.getBoundingClientRect()
+  const x=e.detail?(e.clientX-bounds.left)/bounds.width:.5
+  const y=e.detail?(e.clientY-bounds.top)/bounds.height:.5
+  const enlarge=zoom.getAttribute('aria-pressed')!=='true'
+  zoom.setAttribute('aria-pressed',enlarge)
+  if(enlarge){
+   viewport.scrollLeft=x*zoom.offsetWidth-viewport.clientWidth/2
+   viewport.scrollTop=y*zoom.offsetHeight-viewport.clientHeight/2
+  }
+ }
+}
 function showDish(){
  const idParam=params().get('id')
  const match=idParam===null?menu[0]:menu.find(([id])=>id===Number(idParam))
@@ -117,11 +127,14 @@ function showDish(){
  const category=categories.find(c=>c.key===params().get('category')&&c.items.includes(match))||section
  document.title=name+' · Spot&Choo’s'
  $('#dish').innerHTML=`<a class="backLink" href="menu.html?category=${category.key}"><svg><use href="#arrow"/></svg> Меню</a>
- <div class="dishLayout"><div class="pic dishPic${['drinks','spices'].includes(section.key)?' tall':''}"><img src="${imageFor(id)}" alt="${name}" fetchpriority="high"></div>
+ <div class="dishLayout"><button class="pic dishPic${['drinks','spices'].includes(section.key)?' tall':''}" aria-label="Открыть фото блюда крупно" aria-haspopup="dialog">
+ ${dishImage(id,name,true)}
+ <svg class="expandPhoto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6m0 6 7-7"/></svg></button>
  <div class="details"><div class="dishMeta">${section.label} · ${portion}</div><h1 class="pageTitle">${name}</h1><p>${desc}</p>
  <div class="purchase"><div class="qty"><button disabled aria-label="Уменьшить количество">−</button><output>1</output><button aria-label="Увеличить количество">+</button></div>
  <button class="pill buy" data-add="${id}">В корзину · ${fmt(cost)}</button></div>
  <p class="fine">Цена на 16.01.2026. Уточни стоимость и наличие в своей точке.</p></div></div>`
+ setupPhoto(id,name)
  let amount=1
  const [less,more]=$$('.purchase .qty button')
  function count(d){

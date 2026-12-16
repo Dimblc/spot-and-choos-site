@@ -13,14 +13,14 @@ a,button,select{touch-action:manipulation}
 button{border:none;background:none;padding:0;font:inherit}
 h1,h2,h3,p,figure{margin:0}
 svg{width:24px;height:24px;display:block}
-header,nav,.tools,.pill,#sound,.ctrl,.heading,.tabs,.cartHead,.total,.footNav{display:flex;align-items:center}
+header,nav,.tools,.pill,#sound,.heading,.tabs,.cartHead,.total,.footNav{display:flex;align-items:center}
 header{height:var(--bar);justify-content:space-between;background:var(--paper);padding:0 var(--pad);position:sticky;top:0;z-index:10;transition:transform .35s}
 header.off{transform:translateY(-101%)}
 .logo{font:clamp(34px,3.2vw,60px)/1 Poster;letter-spacing:-.055em;transform:skewX(-11deg) rotate(-6deg);position:relative}
 .logo:after{content:"";height:.095em;background:currentColor;position:absolute;bottom:-.06em;inset-inline:-3%;clip-path:polygon(0 0,100% 0,93% 100%,8% 62%)}
 .logo i{font-style:normal}.logo span{font-size:.77em}
 nav{gap:2.7vw;margin-left:10vw}
-nav a,.tools,.pill,.footNav a,.tabs button,.heading>span,.recipe>span,.ctrl,.cartHead button{font-weight:700;font-size:clamp(14px,1.08vw,24px);letter-spacing:-.025em}
+nav a,.tools,.pill,.footNav a,.tabs button,.heading>span,.recipe>span,.cartHead button{font-weight:700;font-size:clamp(14px,1.08vw,24px);letter-spacing:-.025em}
 nav a,.footNav a{transition:color .25s,transform .25s}
 .tools{gap:2.4vw}
 #sound{gap:9px;white-space:nowrap}
@@ -45,7 +45,7 @@ nav a,.footNav a{transition:color .25s,transform .25s}
 @keyframes title{from{transform:translateY(50%) scaleY(.1);opacity:0}to{transform:none}}
 .stage{position:absolute;top:23%;bottom:4%;width:58%;left:21%;pointer-events:none;animation:enter 1.15s .16s cubic-bezier(.18,.8,.2,1.15) both}
 @keyframes enter{from{transform:translateY(88%) rotate(18deg) scale(.5);opacity:0}to{opacity:1}}
-.float{position:absolute;inset:0;will-change:transform;transition:transform .15s ease-out;pointer-events:auto;touch-action:pan-y}
+.float{position:absolute;inset:0;will-change:transform;transition:transform .15s ease-out;pointer-events:none}
 .float img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 8px #50230023);transform:rotate(-7deg);user-select:none;animation:hovering 5s infinite ease-in-out}
 @keyframes hovering{50%{transform:translateY(-1.3%) rotate(-5deg)}}
 .shade{position:absolute;bottom:-1%;left:18%;width:64%;height:10%;background:radial-gradient(ellipse,#44251252,transparent 67%);filter:blur(8px)}
@@ -53,15 +53,10 @@ nav a,.footNav a{transition:color .25s,transform .25s}
 .seal{width:19%;height:auto;position:absolute;top:24%;right:5.5%;pointer-events:auto;transform:rotate(14deg);transition:transform .5s;filter:drop-shadow(1px 3px 0 #161512);animation:pop .6s .9s backwards}
 .seal svg{width:100%;height:auto}
 @keyframes pop{from{scale:0;rotate:-115deg}}
-.intro,.slider{position:absolute;bottom:10%;animation:up .8s .65s backwards}
+.intro{position:absolute;bottom:10%;animation:up .8s .65s backwards}
 .intro{left:var(--pad)}
 .intro p{font-size:clamp(21px,1.85vw,40px);font-weight:700;line-height:1.08;letter-spacing:-.05em;margin-bottom:1em}
-.slider{right:var(--pad)}
-.ctrl{gap:1.15em;font-size:clamp(14px,1.08vw,24px);font-variant-numeric:tabular-nums}
-.ctrl span{color:#79756d;word-spacing:.18em}.ctrl b{color:var(--ink)}
-.ctrl button,.plus,#close,.qty button{display:grid;place-items:center;border:1.6px solid;border-radius:50%;width:3.3em;height:3.3em;transition:.23s}
-.ctrl svg{width:1.65em;height:auto}
-#prev svg{transform:rotate(180deg)}
+.plus,#close,.qty button{display:grid;place-items:center;border:1.6px solid;border-radius:50%;width:3.3em;height:3.3em;transition:.23s}
 .ticker{position:relative;overflow:hidden;background:var(--red);color:var(--paper);padding:1vw 0;transform:rotate(-1.6deg) scale(1.01);z-index:2}
 .ticker>div,.ticker span{display:flex;align-items:center;white-space:nowrap;width:max-content}
 .ticker>div{animation:marquee 35s linear infinite}
@@ -129,7 +124,7 @@ dialog .pill{width:100%;margin-top:10px;font-size:16px}
  .black:hover{background:var(--red)}
  .black:hover svg{transform:translate(3px,3px) rotate(45deg)}
  .seal:hover{transform:rotate(-16deg) scale(1.09)}
- .ctrl button:hover,.qty button:hover,#close:hover{color:var(--paper);background:var(--ink);border-color:var(--ink)}
+ .qty button:hover,#close:hover{color:var(--paper);background:var(--ink);border-color:var(--ink)}
  .tabs button:hover{background:var(--ink);color:var(--paper)}
  .card:hover img{transform:rotate(-5deg) scale(1.09)}
  .plus:hover{transform:rotate(90deg);background:var(--ink)}

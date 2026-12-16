@@ -58,7 +58,17 @@ main:focus{outline:none}
 .backLink{min-height:44px;display:inline-flex;gap:12px;align-items:center;font-weight:700;margin-bottom:2vw}
 .backLink svg{rotate:180deg}
 .dishLayout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:5vw}
-.dishPic{aspect-ratio:1.15}
+.dishPic{aspect-ratio:1.15;width:100%;cursor:zoom-in}
+.expandPhoto,.photoClose{position:absolute;z-index:1;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--paper);color:var(--ink)}
+.expandPhoto{bottom:14px;right:14px;padding:11px;transition:scale .3s var(--ease)}
+.dishPic:hover .expandPhoto{scale:1.08}
+#photoViewer{width:100%;padding:0;background:#11100eeb;overflow:hidden;animation:none}
+#photoViewer::backdrop{background:transparent}
+.photoClose{top:calc(16px + env(safe-area-inset-top));right:calc(16px + env(safe-area-inset-right));font-size:26px}
+.photoViewport{display:flex;width:100%;height:100%;overflow:auto;overscroll-behavior:contain}
+.photoZoom{flex:none;margin:auto;width:min(100vw,100dvh);aspect-ratio:1;cursor:zoom-in}
+.photoZoom img{display:block;width:100%;height:100%}
+.photoZoom[aria-pressed=true]{width:min(3840px,260vw,260dvh);cursor:zoom-out}
 .details{animation:rise .65s var(--ease) backwards}
 .details .pageTitle{font-size:clamp(52px,7vw,154px);color:var(--ink);overflow-wrap:anywhere}
 .details p:not(.fine),.storyText p,.soundtrack p{font-size:clamp(17px,1.52vw,31px);letter-spacing:-.024em;line-height:1.42;max-width:34em;margin-top:1.1em}
